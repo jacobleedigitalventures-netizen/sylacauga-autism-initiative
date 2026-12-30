@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sylacauga Autism Initiative//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sylacauga Autism Initiative Events
+BEGIN:VEVENT
+UID:20270112-transition-training@autismsylacauga.org
+DTSTAMP:20261230T190000Z
+DTSTART:20270112T160000Z
+DTEND:20270112T180000Z
+SUMMARY:Special Education Transition: Planning for a Full Life
+LOCATION:Zoom
+DESCRIPTION:Virtual training for parents and caregivers of middle and high 
+ school students with disabilities. Registration required. Time shown in Ce
+ ntral Time on the SAI calendar.
+URL:https://us06web.zoom.us/meeting/register/AYTTYXk_Q-a7ESPpSxAA2g
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-support-group@autismsylacauga.org
+DTSTAMP:20261230T190000Z
+DTSTART:20270121T233000Z
+DTEND:20270122T010000Z
+SUMMARY:Support Group Meeting with UAB RAN
+LOCATION:J. Craig Community Center\, 2 W 8th St.\, Sylacauga\, AL 35150
+DESCRIPTION:Meet the UAB Regional Autism Network and learn about statewide 
+ autism services and community resources.
+URL:https://autismsylacauga.org/#calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:20270410-celebrate-the-exceptional@autismsylacauga.org
+DTSTAMP:20261230T190000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Celebrate the Exceptional (time TBD)
+DESCRIPTION:Event time and location to be announced. This all-day placehold
+ er is not a confirmed event duration.
+TRANSP:TRANSPARENT
+URL:https://autismsylacauga.org/#calendar
+END:VEVENT
+END:VCALENDAR
