@@ -2,6 +2,15 @@
   "name": "sylacauga-autism-initiative",
   "compatibility_date": "2026-12-17",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/admin",
+      "/admin/*",
+      "/api/*",
+      "/media/*",
+      "/assets/sai-events.ics"
+    ]
+  },
+  "main": "worker.mjs"
 }

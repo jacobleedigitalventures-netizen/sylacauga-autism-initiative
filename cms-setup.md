@@ -1,0 +1,11 @@
+# SAI website administration setup
+
+The public website continues to use its existing content until a database is bound. The administration routes fail closed until authentication and database configuration are present.
+
+1. Create a Cloudflare D1 database named sai-website-content. Record the database UUID. Add a Wrangler d1_databases binding named DB for this database (database_name and database_id).
+2. In Cloudflare Zero Trust, configure a self-hosted Access application for the canonical host autismsylacauga.org and path /admin (all descendants). Use an Allow policy restricted to named, individually authorized editor emails and one-time PIN or another approved identity provider. Do not bypass Access or allow everyone. Verify /admin/, /admin/api/content, and admin assets are protected; alternate hosts are rejected by the Worker.
+3. Set ACCESS_TEAM_DOMAIN (https://<team>.cloudflareaccess.com) and ACCESS_AUD (the application's audience tag) in Wrangler vars. No passwords or service secrets are needed in GitHub.
+4. Redeploy. Open https://autismsylacauga.org/admin/ as an allowed user. The first authenticated content request creates tables and seeds the current site. Public content comes from the database after initialization. If D1 is unbound, static defaults remain available. Do not remove the database binding after editors start using it.
+5. Test an unauthorized session, authorized login, draft creation, publication, calendar download, event cancellation, and rollback. Review the privacy policy with leadership.
+
+Uploads are public by URL and limited to 1 MB per file. Link larger public PDFs instead. Only JPG, PNG, WebP and PDF are accepted. No member records, screening responses or sensitive personal information. All authorized editors may publish; user access is managed in Cloudflare Access. The history tab lists the latest 100 revisions. Test.mjs uses Node's local SQLite and mock Access keys for integration tests; it is not deployed as an asset. Run node test.mjs on Node 22+.

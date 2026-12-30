@@ -5,3 +5,8 @@ node_modules/
 wrangler.jsonc
 README.txt
 .assetsignore
+/worker.mjs
+/cms-defaults.mjs
+/cms-shared.mjs
+/test.mjs
+/cms-setup.md
