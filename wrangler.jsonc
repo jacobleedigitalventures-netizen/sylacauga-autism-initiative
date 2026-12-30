@@ -19,5 +19,9 @@
       "database_name": "sai-website-content",
       "database_id": "295f8761-52ad-4bdf-9cf1-90bee6b7c83d"
     }
-  ]
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://plain-math-0672.cloudflareaccess.com",
+    "ACCESS_AUD": "13667a665630d0d4f82bb6aa5771a1617bb8c3ce428daf97251c29703d35c5f6"
+  }
 }
