@@ -12,5 +12,12 @@
       "/assets/sai-events.ics"
     ]
   },
-  "main": "worker.mjs"
+  "main": "worker.mjs",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sai-website-content",
+      "database_id": "295f8761-52ad-4bdf-9cf1-90bee6b7c83d"
+    }
+  ]
 }
