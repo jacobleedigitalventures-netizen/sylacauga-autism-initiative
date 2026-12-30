@@ -9,7 +9,10 @@
       "/admin/*",
       "/api/*",
       "/media/*",
-      "/assets/sai-events.ics"
+      "/assets/sai-events.ics",
+      "/sitemap.xml",
+      "/events",
+      "/events/*"
     ]
   },
   "main": "worker.mjs",
