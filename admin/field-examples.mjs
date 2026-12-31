@@ -51,7 +51,7 @@ export const examples={
     "heroLead": "Example: A community where",
     "heroEmphasis": "Example: everyone belongs. This part of the headline is highlighted.",
     "heroIntro": "Example: Connecting autistic individuals and families with support, education, resources and meaningful opportunities.",
-    "missionTitle": "Example: Building a more inclusive community.",
+    "missionTitle": "Example: Welcome to the SAI. This is the large centered heading above the photo slideshow.",
     "missionText": "Example: We promote autism awareness, family support and inclusion through advocacy, education and community connection.",
     "aboutIntro": "Example: A community initiative focused on autism awareness, family support and inclusion.",
     "aboutMission": "Example: We connect local families with resources, education and opportunities for individuals on the autism spectrum.",
