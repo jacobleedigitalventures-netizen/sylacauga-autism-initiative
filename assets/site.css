@@ -196,3 +196,16 @@ h1,h2,h3{overflow-wrap:break-word}.event-summary,.resource>div,.event>div{min-wi
  #home .welcome-puzzle-piece:nth-child(12){left:104%;top:98%}
 }
 @media(forced-colors:active){#home .welcome-puzzle-art{display:none}}
+
+/* Screening tools first; age-group cards share a balanced desktop row. */
+#resources .screening-section{margin:0 0 26px}
+#resources #screening-heading{text-align:center;font-weight:800;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+#resources .screening-section>.cms-resource-intro{text-align:center;max-width:920px;margin:10px auto 0;line-height:1.55}
+#resources .screening-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+#resources .screening-grid .tile{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(17px,2vw,23px)}
+#resources .screening-grid .tile h3{margin:10px 0 6px;overflow-wrap:break-word}
+#resources .screening-grid .tile>p:not(.note){flex:1;margin-bottom:15px}
+#resources .screening-grid .tile .btn{margin-top:auto;min-height:44px;white-space:normal;text-align:center}
+#resources .screening-section>.note{margin-top:16px}
+#resources .featured-resources{margin-top:22px}
+@media(max-width:850px){#resources .screening-grid{grid-template-columns:minmax(0,1fr);gap:12px}#resources .screening-section{margin-bottom:20px}#resources .screening-grid .tile>p:not(.note){flex:none}#resources .screening-grid .tile .btn{margin-top:0}}
