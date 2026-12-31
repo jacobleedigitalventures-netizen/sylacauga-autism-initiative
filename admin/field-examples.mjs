@@ -53,7 +53,6 @@ export const examples={
     "heroIntro": "Example: Connecting autistic individuals and families with support, education, resources and meaningful opportunities.",
     "missionTitle": "Example: Welcome to Sylacauga Autism Initiative. This is the large centered heading above the photo slideshow.",
     "missionText": "Enter the welcome story. Press Enter twice between paragraphs to keep the text easy to read on the website.",
-    "aboutIntro": "Example: A community initiative focused on autism awareness, family support and inclusion.",
     "aboutMission": "Example: We connect local families with resources, education and opportunities for individuals on the autism spectrum.",
     "donationTitle": "Example: Help us make room for everyone.",
     "donationText": "Example: Your support helps build a stronger, more inclusive community.",
