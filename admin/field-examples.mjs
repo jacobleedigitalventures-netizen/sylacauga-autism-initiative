@@ -43,7 +43,7 @@ export const examples={
     "photo": "Choose a picture and check the preview. It uploads automatically when you save.",
     "title": "Example: Sensory room. This name helps you find the photo in the editor.",
     "alt": "Example: A red chair beside a glowing bubble tube. Describe visible details for visitors who cannot see the photo.",
-    "description": "Example: A welcoming space to take a sensory break. This optional caption appears below the picture.",
+    "description": "Example: A welcoming space to take a sensory break. This optional note is stored for your reference; it is not displayed in the slideshow.",
     "permission": "Only check if you have permission to share the photo, including parent or guardian permission when needed. Uploaded files are public by URL.",
     "status": "Yes shows the photo in the homepage gallery. No saves the listing as a draft."
   },
