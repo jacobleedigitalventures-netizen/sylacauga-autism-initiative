@@ -96,3 +96,22 @@ h1,h2,h3{overflow-wrap:break-word}.event-summary,.resource>div,.event>div{min-wi
 .home-gallery{min-width:0;margin:0;padding:24px 0 12px;border-top:1px solid var(--line)}
 .gallery-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:15px}.gallery-heading h2{margin:3px 0 4px;font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.2}.gallery-heading p{margin:0;color:var(--muted);font-size:.94rem}.gallery-controls{display:flex;flex:none;gap:7px}.gallery-control{border:1px solid #c8d4d7;border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;background:#fff;color:var(--navy);cursor:pointer;font:inherit;flex-shrink:0}.gallery-control:hover{background:#edf3f3;border-color:#82a4ab}.gallery-control svg{width:22px;height:22px}.gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#9eb9bf transparent;padding:5px 2px 9px;scroll-padding-inline:2px}.gallery-track:focus-visible{outline:3px solid #a65a00;outline-offset:3px;border-radius:12px}.gallery-track[data-count="1"]{grid-auto-columns:minmax(0, min(100%, 540px))}.gallery-track[data-count="2"]{grid-auto-columns:calc((100% - 12px)/2)}.gallery-card{margin:0;min-width:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.gallery-photo{display:block;width:100%;padding:0;border:0;background:#e5edec;cursor:zoom-in;aspect-ratio:16/10}.gallery-photo img{display:block;width:100%;height:100%;object-fit:cover}.gallery-photo:focus-visible{outline-offset:-5px}.gallery-card figcaption{padding:9px 13px 11px;color:var(--muted);font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}.gallery-hint{font-size:.8rem;color:var(--muted);margin:5px 0 0}.gallery-dialog{border:0;border-radius:16px;background:#fff;color:var(--ink);padding:16px;width:min(92vw,980px);max-height:90vh;overflow:auto}.gallery-dialog::backdrop{background:#12253bdc}.gallery-dialog #gallery-close{display:grid;margin:0 0 10px auto;font-size:1.6rem}.gallery-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;object-fit:contain;margin:auto;border-radius:8px}.gallery-dialog p{margin:9px 0 0;text-align:center;overflow-wrap:anywhere}.gallery-dialog p:empty{display:none}
 @media(max-width:760px){.home-gallery{padding:18px 0 8px}.gallery-heading{flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:9px}.gallery-heading>div:first-child{flex:1 1 250px}.gallery-track,.gallery-track[data-count="2"]{grid-auto-columns:86%}.gallery-track[data-count="1"]{grid-auto-columns:100%}.gallery-photo{aspect-ratio:16/10}.gallery-hint{font-size:.78rem}}
+
+/* Larger organization branding, with a compact header on small screens. */
+.header .brand{font-size:24px;gap:13px;line-height:1.04;letter-spacing:-.035em}
+.header .brand img{width:65px;height:63px;flex:none}
+.header .brand span{max-width:260px}
+.header .navwrap{min-height:89px}
+@media(min-width:761px) and (max-width:1050px){.header .brand{font-size:20px;gap:9px}.header .brand img{width:54px;height:52px}.header .brand span{max-width:215px}.header .nav{gap:13px}.header .navwrap{gap:12px}}
+@media(min-width:761px) and (max-width:900px){.header .navwrap{min-height:76px}.header .brand{font-size:18px}.header .brand img{width:48px;height:46px}.header .brand span{max-width:195px}.header .nav{gap:10px}.header .nav a{font-size:.78rem}.header .nav .donate{padding:10px 12px}}
+@media(max-width:760px){.header .navwrap{min-height:74px;gap:10px}.header .brand{font-size:19px;gap:9px;min-width:0;flex-shrink:1}.header .brand img{width:48px;height:46px}.header .brand span{max-width:205px;overflow-wrap:normal}.header .mobile{flex-shrink:0}}
+@media(max-width:400px){.header .brand{font-size:17px;gap:7px}.header .brand img{width:44px;height:42px}.header .mobile{padding:7px 9px}}
+@media(max-width:340px){.header .brand{font-size:15px}.header .brand img{width:38px;height:37px}}
+
+/* Streamline the homepage: three actions together, followed by the mission and gallery. */
+#home .home-mission{padding:27px 0 19px}
+#home .mission-heading{margin-bottom:0}
+#home .actions .btn{min-height:48px}
+@media(min-width:761px){#home .actions .btn{padding-inline:17px}}
+@media(max-width:760px){#home .home-mission{padding:23px 0 15px}#home .actions .btn{flex:1 1 135px;width:auto}#home .actions .btn.primary{flex-basis:100%}}
+@media(max-width:360px){#home .actions .btn{flex-basis:100%}}
