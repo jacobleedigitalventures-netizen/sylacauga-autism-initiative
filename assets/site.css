@@ -153,11 +153,46 @@ h1,h2,h3{overflow-wrap:break-word}.event-summary,.resource>div,.event>div{min-wi
 
 /* Soft SAI puzzle pattern behind the welcome story, not over the text. */
 #home .home-mission{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;margin:14px 0 16px;padding:clamp(24px,3vw,36px) clamp(16px,2.5vw,30px)}
-#home .home-mission::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("/assets/welcome-puzzle.svg");background-position:center;background-size:330px 330px;background-repeat:repeat;opacity:.075}
+
 #home .mission-heading .welcome-text p{color:#42566a}
 #home .mission-heading .welcome-text p:last-child:not(:first-child){color:var(--navy)}
 #home .mission-heading .puzzle-team-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;min-width:204px;margin:8px 0 0;padding:13px 27px;border:1px solid #18304c30;border-radius:10px;background:linear-gradient(120deg,#9dd1ec 0%,#a8d9d3 34%,#f6c9bc 68%,#f8dd91 100%);color:#18304c;text-decoration:none;font-size:1rem;font-weight:800;box-shadow:0 5px 14px #18304c12;transition:box-shadow .15s ease,border-color .15s ease}
 #home .mission-heading .puzzle-team-button:hover{color:#18304c;text-decoration:none;border-color:#18304c80;box-shadow:0 7px 18px #18304c26}
 #home .mission-heading .puzzle-team-button:focus-visible{outline:3px solid #18304c;outline-offset:4px}
 #home .mission-heading .puzzle-team-button svg{width:19px;height:19px;flex:none}
-@media(max-width:760px){#home .home-mission{margin:10px 0 12px;padding:20px 10px;border-radius:12px}#home .home-mission::before{background-size:260px 260px;opacity:.055}#home .mission-heading .puzzle-team-button{width:100%;max-width:360px;margin-top:8px}}
+@media(max-width:760px){#home .home-mission{margin:10px 0 12px;padding:20px 10px;border-radius:12px}#home .mission-heading .puzzle-team-button{width:100%;max-width:360px;margin-top:8px}}
+
+/* Scattered jigsaw silhouettes: a full-width, non-repeating decorative layer. */
+#home{overflow-x:clip}
+#home .home-mission{overflow:visible}
+#home .welcome-puzzle-art{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;user-select:none}
+#home .welcome-puzzle-piece{position:absolute;display:block;width:var(--size,180px);aspect-ratio:1;background-color:var(--piece-color,#58a4cb);opacity:var(--alpha,.15);transform:translate(-50%,-50%) rotate(var(--angle,0deg));-webkit-mask:url("/assets/welcome-puzzle.svg") center/contain no-repeat;mask:url("/assets/welcome-puzzle.svg") center/contain no-repeat}
+#home .welcome-puzzle-piece:nth-child(1){left:1%;top:12%;--size:170px;--angle:-28deg;--piece-color:#317e86;--alpha:.12}
+#home .welcome-puzzle-piece:nth-child(2){left:10%;top:8%;--size:225px;--angle:24deg;--piece-color:#58a4cb;--alpha:.16}
+#home .welcome-puzzle-piece:nth-child(3){left:2%;top:47%;--size:195px;--angle:37deg;--piece-color:#e5b344;--alpha:.10}
+#home .welcome-puzzle-piece:nth-child(4){left:12%;top:66%;--size:210px;--angle:-18deg;--piece-color:#cc554e;--alpha:.13}
+#home .welcome-puzzle-piece:nth-child(5){left:0%;top:89%;--size:205px;--angle:12deg;--piece-color:#58a4cb;--alpha:.14}
+#home .welcome-puzzle-piece:nth-child(6){left:22%;top:98%;--size:165px;--angle:-35deg;--piece-color:#e5b344;--alpha:.08}
+#home .welcome-puzzle-piece:nth-child(7){left:84%;top:7%;--size:200px;--angle:-22deg;--piece-color:#e5b344;--alpha:.11}
+#home .welcome-puzzle-piece:nth-child(8){left:97%;top:20%;--size:235px;--angle:25deg;--piece-color:#cc554e;--alpha:.15}
+#home .welcome-puzzle-piece:nth-child(9){left:88%;top:49%;--size:225px;--angle:-26deg;--piece-color:#58a4cb;--alpha:.16}
+#home .welcome-puzzle-piece:nth-child(10){left:99%;top:75%;--size:200px;--angle:42deg;--piece-color:#317e86;--alpha:.15}
+#home .welcome-puzzle-piece:nth-child(11){left:78%;top:97%;--size:180px;--angle:20deg;--piece-color:#e5b344;--alpha:.08}
+#home .welcome-puzzle-piece:nth-child(12){left:91%;top:96%;--size:165px;--angle:-16deg;--piece-color:#cc554e;--alpha:.11}
+@media(max-width:760px){
+ #home .welcome-puzzle-art{opacity:.64}
+ #home .welcome-puzzle-piece{width:clamp(100px,34vw,155px)}
+ #home .welcome-puzzle-piece:nth-child(1){left:-7%;top:3%}
+ #home .welcome-puzzle-piece:nth-child(2){left:6%;top:18%}
+ #home .welcome-puzzle-piece:nth-child(3){left:-7%;top:36%}
+ #home .welcome-puzzle-piece:nth-child(4){left:4%;top:55%}
+ #home .welcome-puzzle-piece:nth-child(5){left:-5%;top:78%}
+ #home .welcome-puzzle-piece:nth-child(6){left:14%;top:98%}
+ #home .welcome-puzzle-piece:nth-child(7){left:94%;top:5%}
+ #home .welcome-puzzle-piece:nth-child(8){left:104%;top:25%}
+ #home .welcome-puzzle-piece:nth-child(9){left:94%;top:44%}
+ #home .welcome-puzzle-piece:nth-child(10){left:104%;top:67%}
+ #home .welcome-puzzle-piece:nth-child(11){left:93%;top:84%}
+ #home .welcome-puzzle-piece:nth-child(12){left:104%;top:98%}
+}
+@media(forced-colors:active){#home .welcome-puzzle-art{display:none}}
