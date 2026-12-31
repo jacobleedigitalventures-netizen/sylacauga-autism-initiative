@@ -1,3 +1,4 @@
+import { issueReport } from './issue-report.mjs';
 import { eventDocument, sitemapDocument } from './public-pages.mjs';
 import { DEFAULT_CONTENT, TODDLER_SCREENING } from './cms-defaults.mjs';
 import { validateContent, published, calendarFile } from './cms-shared.mjs';
@@ -55,6 +56,7 @@ export default {async fetch(request,env){const url=new URL(request.url),path=url
   if(path==='/api/content'&&request.method==='GET'){const state=await readContent(env);const {toddlerScreeningAdded,...content}=published(state.content);return json({content,version:state.version})}
   if((path==='/api/calendar.ics'||path==='/assets/sai-events.ics')&&(request.method==='GET'||request.method==='HEAD')){const state=await readContent(env);return new Response(request.method==='HEAD'?null:calendarFile(state.content.events),{headers:{...headers,'Content-Type':'text/calendar; charset=utf-8','Content-Disposition':'attachment; filename="SAI-events.ics"'}})}
   if(path.startsWith('/media/')&&(request.method==='GET'||request.method==='HEAD')){const id=path.slice(7);if(!env.DB||!/^[-a-f0-9]{36}\.(jpg|png|webp|pdf)$/.test(id))return fail('Not found.',404);const r=await env.DB.prepare('SELECT filename,mime,bytes FROM sai_media WHERE id=?').bind(id).first();if(!r||!ext[r.mime])return fail('Not found.',404);return new Response(request.method==='HEAD'?null:new Uint8Array(r.bytes),{headers:{'Content-Type':r.mime,'Content-Disposition':(r.mime==='application/pdf'?'attachment':'inline')+'; filename="'+r.filename.replace(/["\r\n]/g,'')+'"','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}})}
+  if(path==='/api/issue-report'||path==='/api/issue-report/config')return await issueReport(request,env,boundedBytes);
   if(path.startsWith('/api/'))return fail('Not found.',404);
   return env.ASSETS.fetch(request);
  }catch(e){console.error('SAI request failed',path,String(e));return fail('Service temporarily unavailable. Please try again.',503)}
