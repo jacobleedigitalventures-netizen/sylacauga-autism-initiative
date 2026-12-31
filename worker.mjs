@@ -32,7 +32,7 @@ async function adminApi(request,env,actor,path){
  }
  if(path==='/admin/api/content'&&request.method==='PUT'){
   let payload,content;try{payload=JSON.parse(new TextDecoder().decode(await boundedBytes(request,1000000)));content=validateContent(payload.content);if(!Number.isInteger(payload.version)||payload.version<1)throw Error('Invalid version.')}catch(e){return fail(e.message,400)}
-  const at=new Date().toISOString();const result=await env.DB.prepare('UPDATE sai_content SET body=?,version=version+1,updated_at=?,actor=? WHERE id=1 AND version=?').bind(JSON.stringify(content),at,actor,payload.version).run();if(result.meta.changes!==1)return fail('Someone else saved changes. Reload the portal before editing again.',409);return json({version:payload.version+1,content,updatedAt:at,actor,user:actor,source:'database'});
+  const at=new Date().toISOString();const result=await env.DB.prepare('UPDATE sai_content SET body=?,version=version+1,updated_at=?,actor=? WHERE id=1 AND version=?').bind(JSON.stringify(content),at,actor,payload.version).run();if(result.meta.changes!==1)return fail('Content changed since this edit began.',409);return json({version:payload.version+1,content,updatedAt:at,actor,user:actor,source:'database'});
  }
  if(path==='/admin/api/history'&&request.method==='GET'){const r=await env.DB.prepare('SELECT version,updated_at,actor FROM sai_history ORDER BY version DESC LIMIT 100').all();return json({history:r.results})}
  const ver=path.match(/^\/admin\/api\/history\/(\d+)$/);if(ver&&request.method==='GET'){const row=await env.DB.prepare('SELECT version,body FROM sai_history WHERE version=?').bind(Number(ver[1])).first();return row?json({version:row.version,content:JSON.parse(row.body)}):fail('Version not found.',404)}

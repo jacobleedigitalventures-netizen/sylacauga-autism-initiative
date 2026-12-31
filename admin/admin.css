@@ -15,3 +15,5 @@
 .gallery-photo-note{margin:0;font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
 .gallery-photo-field input[type=file]{max-width:100%;font-size:.9rem;padding:8px}
 @media(max-width:650px){.gallery-editor-preview img{max-height:180px}}
+
+.field-intro{grid-column:1/-1;margin:0 0 3px;padding:10px 13px;border-radius:8px;background:#f3f6f6;color:var(--muted);font-size:.86rem;line-height:1.55}.field .field-example{display:block;margin-top:2px;color:var(--muted);font-size:.79rem;line-height:1.5;overflow-wrap:anywhere}.field input::placeholder,.field textarea::placeholder{color:#687785;opacity:1}.field textarea{min-height:96px}
